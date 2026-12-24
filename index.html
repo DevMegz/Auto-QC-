@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Contact Data QC Tool</title>
+<style>
+:root{color-scheme:light;--bg:#f5f6f8;--card:#fff;--tx:#1b2433;--mu:#5b6678;--bd:#d9dde5;--ac:#1f3864;--ac2:#fff;--cr:#b42318;--ma:#c2410c;--mi:#8a6d00;--rv:#175cd3;--ps:#067647;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12161d;--card:#1b212b;--tx:#e8ecf3;--mu:#9aa6ba;--bd:#323b4a;--ac:#7aa2f7;--ac2:#10131a;--cr:#f97066;--ma:#fb923c;--mi:#facc15;--rv:#84adff;--ps:#47cd89}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 Arial,Helvetica,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:18px}h1{font-size:20px;margin:0 0 4px}.mu{color:var(--mu)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:14px;margin:12px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}button,select,input{font:inherit;padding:7px 11px;border-radius:6px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
+button.p{background:var(--ac);color:var(--ac2);border-color:var(--ac);cursor:pointer}button{cursor:pointer}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.k{border:1px solid var(--bd);border-radius:8px;padding:10px;background:var(--card)}.k b{display:block;font-size:22px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:760px}th,td{border-bottom:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}th{color:var(--mu);font-size:12px}
+.b{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;border:1px solid currentColor}.Critical,.Fail{color:var(--cr)}.Major{color:var(--ma)}.Minor{color:var(--mi)}.Review,.Warning{color:var(--rv)}.Pass{color:var(--ps)}
+.note{border-left:3px solid var(--rv);padding:6px 10px;background:var(--bg);margin-top:8px;color:var(--mu);font-size:13px}.hid{display:none}
+</style></head><body><section id="login" style="max-width:380px;margin:12vh auto;padding:18px"><div class="card"><h1>Contact Data QC Tool</h1><div class="mu" style="margin-bottom:12px">Sign in to continue</div>
+<label for="uid">User ID</label><br><input id="uid" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" style="width:100%;margin:4px 0 10px"><br>
+<label for="pwd">Password</label><br><input id="pwd" type="password" autocomplete="current-password" style="width:100%;margin:4px 0 12px"><br>
+<label style="font-size:13px"><input type="checkbox" id="showpw" style="width:auto;margin:0 6px 10px 0">Show password</label><br><button class="p" id="lbtn" style="width:100%">Sign in</button><div id="lmsg" role="alert" class="Critical" style="min-height:20px;margin-top:8px"></div>
+<div class="note">Default login — ID: <b>qcadmin</b> &nbsp; Password: <b>Qc@2026!change</b><br>Change it before sharing (see README).</div></div></section>
+<main id="app" class="hid">
+<h1>Contact Data QC Tool <span class="mu">– Stage 1 (rule engine)</span></h1>
+<div class="row" style="justify-content:flex-end"><span class="mu">Signed in as <b id="who"></b></span><button id="logout">Sign out</button></div>
+<div class="mu">Runs the deterministic subset of the SOP (checklist 11.09.2026) in your browser. Data never leaves this page.</div>
+<div class="card"><div class="row"><input type="file" id="f" accept=".xlsx,.xls,.csv"><button id="demo">Load synthetic demo</button><button class="p" id="x1">Export findings (XLSX)</button><button id="x2">Export CSV</button></div>
+<div class="note" id="info">Upload a file with Client columns and Merit_ columns (same layout as csc_test_file_dummy.xlsx). Original data is never modified.</div></div>
+<div id="res" class="hid">
+<div class="kpis" id="kp"></div>
+<div class="card"><div class="row"><select id="fs"><option value="">All severities</option><option>Critical</option><option>Major</option><option>Minor</option><option>Review</option></select><select id="fr"><option value="">All results</option><option>Fail</option><option>Review</option><option>Pass</option></select><input id="q" placeholder="Search rule, field, record…"><span class="mu" id="cnt"></span></div>
+<div class="tw"><table><thead><tr><th>Record</th><th>Result</th><th>Rule</th><th>SOP</th><th>Severity</th><th>Status</th><th>Field</th><th>Finding</th></tr></thead><tbody id="tb"></tbody></table></div></div>
+<div class="card"><b>Rules implemented in this stage</b> <span class="mu" id="cov"></span><div class="note">Source-dependent rules (address selection, 500 km, identity match, title source, live LinkedIn/phone checks, bounce tests, AI-assisted rules) are not evaluated here. They need the integrations and picklists listed in the design. A "Pass" means only that the implemented formatting/consistency rules found nothing – not that the record is verified.</div></div>
+</div>
+</main>
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="auth-config.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+<script src="auth.js"></script>
+</body></html>
